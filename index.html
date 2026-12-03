@@ -7,9 +7,8 @@
   <meta name="description" content="티비몬·짭플릭스 현재 주소로 바로 이동" />
   <meta name="robots" content="noindex" />
   <meta name="referrer" content="no-referrer" />
-  <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0c0c0d" />
 
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-white-192.png" />
@@ -17,227 +16,253 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="TV보기" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" />
 
   <style>
     :root {
-      --bg: #0e1116;
-      --surface: #171b22;
-      --surface-2: #1f242d;
-      --line: #2a303b;
-      --text: #eef0f4;
-      --muted: #98a1b0;
-      --accent: #5b9dff;
-      --ok: #3ecf8e;
-      --warn: #f2b84b;
-      --bad: #f2777a;
-      --radius: 16px;
-      --tvmon: #3ecf8e;
-      --zzap: #f2777a;
-    }
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #f4f5f7;
-        --surface: #ffffff;
-        --surface-2: #f0f2f5;
-        --line: #e1e4ea;
-        --text: #171b22;
-        --muted: #636c7b;
-        --accent: #2563eb;
-        --ok: #12925c;
-        --warn: #a86a00;
-        --bad: #c93a3e;
-        --tvmon: #12925c;
-        --zzap: #c93a3e;
-      }
+      --bg: #0c0c0d;
+      --ink: #f1ede2;      /* 아이콘의 크림색 */
+      --dim: #8d8a82;
+      --rule: #2a2a2c;
+      --yellow: #f6c544;
+      --green: #35c2a0;
+      --blue: #3d9be0;
+      --red: #ee6352;
+      --display: "Black Han Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --body: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR",
+        "Malgun Gothic", system-ui, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --pad: max(22px, env(safe-area-inset-left));
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { -webkit-text-size-adjust: 100%; }
+    html { -webkit-text-size-adjust: 100%; background: var(--bg); }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
-        "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      font-family: var(--body);
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      color: var(--ink);
+      line-height: 1.55;
       word-break: keep-all;
       overflow-wrap: anywhere;
       min-height: 100dvh;
-      padding:
-        max(28px, env(safe-area-inset-top))
-        max(18px, env(safe-area-inset-right))
-        max(28px, env(safe-area-inset-bottom))
-        max(18px, env(safe-area-inset-left));
       -webkit-tap-highlight-color: transparent;
     }
 
-    main { width: 100%; max-width: 440px; margin: 0 auto; }
-
-    header { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
-    header img { width: 44px; height: 44px; border-radius: 11px; background: #fff; flex: none; }
-    header h1 { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
-    header p { font-size: 13px; color: var(--muted); }
-
-    /* ── 사이트 카드 ── */
-    .sites { display: grid; gap: 12px; }
-
-    .site {
-      position: relative;
+    /* 화면 조정용 컬러바 */
+    .bars {
       display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 18px 16px 18px 20px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      color: inherit;
-      text-decoration: none;
-      overflow: hidden;
-      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+      height: calc(10px + env(safe-area-inset-top));
     }
-    .site::before {
-      content: "";
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 4px;
-      background: var(--brand);
-    }
-    .site[data-site="tvmon"] { --brand: var(--tvmon); }
-    .site[data-site="zzapflix"] { --brand: var(--zzap); }
-    .site:hover { border-color: var(--brand); }
-    .site:active { transform: scale(0.985); background: var(--surface-2); }
-    .site:focus-visible, button:focus-visible, summary:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
+    .bars i { flex: 1; }
+    .bars i:nth-child(1) { background: var(--ink); }
+    .bars i:nth-child(2) { background: var(--yellow); }
+    .bars i:nth-child(3) { background: var(--green); }
+    .bars i:nth-child(4) { background: var(--blue); }
+    .bars i:nth-child(5) { background: var(--red); }
+
+    main {
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      padding-bottom: max(40px, env(safe-area-inset-bottom));
     }
 
-    .site-body { flex: 1; min-width: 0; }
-    .site-name { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
-    .site-meta {
+    header {
       display: flex;
-      align-items: center;
-      gap: 7px;
-      margin-top: 3px;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 30px var(--pad) 22px;
+    }
+    h1 {
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: clamp(34px, 10vw, 46px);
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+    .clock {
+      font-family: var(--mono);
       font-size: 13px;
-      color: var(--muted);
+      color: var(--dim);
+      font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
-    .site-host { overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
-    .site-state { flex: none; }
 
-    .dot {
-      flex: none;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--muted);
-    }
-    .site[data-state="checking"] .dot { background: var(--warn); animation: pulse 1s ease-in-out infinite; }
-    .site[data-state="ok"] .dot { background: var(--ok); }
-    .site[data-state="fail"] .dot { background: var(--bad); }
-    @keyframes pulse { 50% { opacity: 0.25; } }
+    /* ── 채널 ── */
+    .channels { border-top: 2px solid var(--ink); }
 
-    .chev { flex: none; width: 22px; height: 22px; color: var(--muted); }
-    .site[data-state="going"] .chev { animation: nudge 0.6s ease-in-out infinite; color: var(--brand); }
-    @keyframes nudge { 50% { transform: translateX(4px); } }
-
-    /* 확인 실패 시 안내 */
-    .help {
-      margin-top: 8px;
-      padding: 12px 14px;
-      font-size: 13px;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px dashed var(--line);
-      border-radius: 12px;
-    }
-    .help a { color: var(--accent); }
-
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
+    .site {
+      --c: var(--ink);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
       align-items: center;
-      gap: 10px;
-      margin: 12px 2px 26px;
-      font-size: 12px;
-      color: var(--muted);
+      column-gap: 18px;
+      padding: 22px var(--pad);
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink);
+      text-decoration: none;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+    .site[data-site="tvmon"] { --c: var(--green); }
+    .site[data-site="zzapflix"] { --c: var(--red); }
+
+    .ch-no {
+      font-family: var(--display);
+      font-size: clamp(56px, 17vw, 78px);
+      line-height: 0.9;
+      color: var(--c);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .ch-body { min-width: 0; }
+    .ch-name {
+      display: block;
+      font-family: var(--display);
+      font-size: clamp(26px, 7.6vw, 34px);
+      line-height: 1.15;
+    }
+    .ch-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 9px;
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--dim);
+    }
+    .site-host { font-family: var(--mono); font-size: 12.5px; color: var(--ink); opacity: 0.85; }
+
+    /* 수신 감도 막대 */
+    .sig { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+    .sig i { width: 3px; background: var(--rule); }
+    .sig i:nth-child(1) { height: 4px; }
+    .sig i:nth-child(2) { height: 7px; }
+    .sig i:nth-child(3) { height: 10px; }
+    .sig i:nth-child(4) { height: 12px; }
+    .site[data-state="ok"] .sig i, .site[data-state="going"] .sig i { background: var(--c); }
+    .site[data-state="checking"] .sig i { animation: scan 1s steps(1) infinite; }
+    .site[data-state="checking"] .sig i:nth-child(2) { animation-delay: 0.15s; }
+    .site[data-state="checking"] .sig i:nth-child(3) { animation-delay: 0.3s; }
+    .site[data-state="checking"] .sig i:nth-child(4) { animation-delay: 0.45s; }
+    @keyframes scan { 0%, 55% { background: var(--ink); } 56%, 100% { background: var(--rule); } }
+    .site[data-state="fail"] .ch-no,
+    .site[data-state="fail"] .ch-name { color: var(--dim); }
+    .site[data-state="fail"] .site-state { color: var(--yellow); }
+
+    .ch-go {
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 9px 0 9px 14px;
+      border-color: transparent transparent transparent currentColor;
+      opacity: 0.35;
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+
+    /* 채널을 고르면 줄 전체가 채널 색으로 바뀐다 */
+    @media (hover: hover) {
+      .site:hover { background: var(--c); color: #0c0c0d; }
+      .site:hover .ch-no, .site:hover .ch-meta, .site:hover .site-host,
+      .site:hover .site-state { color: #0c0c0d; opacity: 1; }
+      .site:hover .sig i { background: #0c0c0d; animation: none; }
+      .site:hover .ch-go { opacity: 1; transform: translateX(4px); }
+    }
+    .site:active, .site[data-state="going"] { background: var(--c); color: #0c0c0d; }
+    .site:active .ch-no, .site:active .ch-meta, .site:active .site-host, .site:active .site-state,
+    .site[data-state="going"] .ch-no, .site[data-state="going"] .ch-meta,
+    .site[data-state="going"] .site-host, .site[data-state="going"] .site-state { color: #0c0c0d; opacity: 1; }
+    .site:active .sig i, .site[data-state="going"] .sig i { background: #0c0c0d; animation: none; }
+    .site:active .ch-go, .site[data-state="going"] .ch-go { opacity: 1; }
+
+    :focus-visible { outline: 3px solid var(--yellow); outline-offset: -3px; }
+
+    .help {
+      padding: 14px var(--pad) 16px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 14px;
+      color: var(--dim);
+    }
+    .help a, .panel a { color: var(--yellow); text-underline-offset: 3px; }
+
+    .status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px var(--pad) 0;
+      font-size: 12.5px;
+      color: var(--dim);
     }
 
     button {
       font: inherit;
-      color: inherit;
       cursor: pointer;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      border-radius: 10px;
-      padding: 8px 12px;
+      color: var(--ink);
+      background: none;
+      border: 1px solid var(--dim);
+      border-radius: 0;
+      padding: 7px 12px;
       font-size: 13px;
       font-weight: 600;
-      transition: background 0.12s ease;
     }
-    button:hover { background: var(--surface-2); }
-    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    button.primary:hover { filter: brightness(1.08); background: var(--accent); }
-    button.ghost { border-color: transparent; background: none; color: var(--muted); padding: 6px 8px; }
+    button:hover { border-color: var(--ink); }
+    button:active { background: var(--ink); color: var(--bg); }
+    button.solid { background: var(--yellow); border-color: var(--yellow); color: #0c0c0d; padding: 11px 18px; font-size: 15px; }
+    button.solid:active { background: var(--ink); border-color: var(--ink); }
 
-    /* ── 접이식 안내 ── */
-    details {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      margin-bottom: 10px;
+    /* ── 설정 ── */
+    .setup { margin-top: 56px; }
+    .setup h2 {
+      padding: 0 var(--pad) 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--dim);
+      border-bottom: 1px solid var(--rule);
     }
+    details { border-bottom: 1px solid var(--rule); }
     summary {
       list-style: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 15px 16px;
-      font-size: 15px;
-      font-weight: 600;
+      gap: 12px;
+      padding: 17px var(--pad);
+      font-size: 16px;
+      font-weight: 700;
       cursor: pointer;
-      border-radius: var(--radius);
     }
     summary::-webkit-details-marker { display: none; }
-    summary::after {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-right: 2px solid var(--muted);
-      border-bottom: 2px solid var(--muted);
-      transform: rotate(45deg);
-      transition: transform 0.15s ease;
-      margin-right: 4px;
-    }
-    details[open] summary::after { transform: rotate(-135deg); }
-    .panel { padding: 0 16px 16px; font-size: 14px; color: var(--muted); }
-    .panel p + p { margin-top: 8px; }
-    .panel ol + p { margin-top: 12px; }
-    .panel strong { color: var(--text); font-weight: 600; }
-    .panel ol { margin: 10px 0 0 18px; display: grid; gap: 6px; }
-    .panel h3 { margin-top: 14px; font-size: 13px; color: var(--text); font-weight: 600; }
+    summary::after { content: "+"; font-family: var(--mono); font-size: 20px; font-weight: 400; color: var(--dim); line-height: 1; }
+    details[open] summary::after { content: "−"; }
+    .panel { padding: 0 var(--pad) 22px; font-size: 14.5px; color: #b9b5ab; }
+    .panel p + p { margin-top: 10px; }
+    .panel ol + p { margin-top: 14px; }
+    .panel strong { color: var(--ink); font-weight: 700; }
+    .panel ol { margin: 8px 0 0 20px; display: grid; gap: 6px; }
+    .panel ol li::marker { font-family: var(--mono); color: var(--dim); }
+    .panel h3 { margin-top: 18px; font-size: 13px; font-weight: 700; color: var(--yellow); }
 
-    .copy-row {
-      display: flex;
-      align-items: stretch;
-      gap: 8px;
-      margin-top: 8px;
-    }
+    .copy-row { display: flex; align-items: stretch; margin-top: 8px; }
     .copy-row code {
       flex: 1;
       min-width: 0;
       padding: 9px 11px;
-      font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      color: var(--text);
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: 10px;
+      font: 12.5px/1.5 var(--mono);
+      color: var(--ink);
+      border: 1px solid var(--dim);
+      border-right: 0;
       overflow-x: auto;
       white-space: nowrap;
+      scrollbar-width: none;
     }
+    .copy-row code::-webkit-scrollbar { display: none; }
     .copy-row button { flex: none; }
 
     [hidden] { display: none !important; }
@@ -248,26 +273,25 @@
   </style>
 </head>
 <body>
+  <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <main>
     <header>
-      <img src="icons/icon-white-192.png" alt="" width="44" height="44" />
-      <div>
-        <h1>TV보기</h1>
-        <p>지금 열리는 주소를 찾아 바로 이동합니다</p>
-      </div>
+      <h1>TV보기</h1>
+      <span class="clock" id="clock" aria-hidden="true"></span>
     </header>
 
-    <section class="sites" aria-label="사이트 바로가기">
+    <section class="channels" aria-label="채널">
       <a class="site" data-site="tvmon" data-state="checking" href="https://tvmon1.com/" rel="noreferrer">
-        <div class="site-body">
-          <div class="site-name">티비몬</div>
-          <div class="site-meta">
-            <span class="dot" aria-hidden="true"></span>
+        <span class="ch-no" aria-hidden="true">01</span>
+        <span class="ch-body">
+          <span class="ch-name">티비몬</span>
+          <span class="ch-meta">
+            <span class="sig" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             <span class="site-host">tvmon1.com</span>
-            <span class="site-state" role="status">· 확인 중</span>
-          </div>
-        </div>
-        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+            <span class="site-state" role="status">신호 찾는 중</span>
+          </span>
+        </span>
+        <span class="ch-go" aria-hidden="true"></span>
       </a>
       <div class="help" data-help="tvmon" hidden>
         열리는 주소를 찾지 못했습니다. 주소가 또 바뀌었을 수 있으니
@@ -275,15 +299,16 @@
       </div>
 
       <a class="site" data-site="zzapflix" data-state="checking" href="https://zzap208.com/" rel="noreferrer">
-        <div class="site-body">
-          <div class="site-name">짭플릭스</div>
-          <div class="site-meta">
-            <span class="dot" aria-hidden="true"></span>
+        <span class="ch-no" aria-hidden="true">02</span>
+        <span class="ch-body">
+          <span class="ch-name">짭플릭스</span>
+          <span class="ch-meta">
+            <span class="sig" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             <span class="site-host">zzap208.com</span>
-            <span class="site-state" role="status">· 확인 중</span>
-          </div>
-        </div>
-        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+            <span class="site-state" role="status">신호 찾는 중</span>
+          </span>
+        </span>
+        <span class="ch-go" aria-hidden="true"></span>
       </a>
       <div class="help" data-help="zzapflix" hidden>
         열리는 주소를 찾지 못했습니다.
@@ -291,63 +316,66 @@
       </div>
     </section>
 
-    <div class="toolbar">
+    <div class="status">
       <span id="updated"></span>
-      <button class="ghost" id="recheck" type="button">다시 확인</button>
+      <button id="recheck" type="button">채널 다시 찾기</button>
     </div>
 
-    <details id="installBox">
-      <summary>홈 화면에 앱으로 추가</summary>
-      <div class="panel">
-        <p>홈 화면에 아이콘을 만들어 두면 앱처럼 한 번에 열 수 있습니다.</p>
-        <p id="installAction" hidden><button class="primary" id="installBtn" type="button">지금 설치</button></p>
-        <div data-os="android">
-          <h3>안드로이드 (Brave · Chrome)</h3>
+    <section class="setup">
+      <h2>설정</h2>
+      <details id="installBox">
+        <summary>홈 화면에 앱으로 추가</summary>
+        <div class="panel">
+          <p>홈 화면에 아이콘을 만들어 두면 앱처럼 한 번에 열립니다.</p>
+          <p id="installAction" hidden><button class="solid" id="installBtn" type="button">지금 설치</button></p>
+          <div data-os="android">
+            <h3>안드로이드 · Brave, Chrome</h3>
+            <ol>
+              <li><strong>⋮ 메뉴</strong>를 엽니다.</li>
+              <li><strong>홈 화면에 추가</strong> 또는 <strong>앱 설치</strong>를 누릅니다.</li>
+              <li><strong>설치</strong>를 눌러 마칩니다.</li>
+            </ol>
+          </div>
+          <div data-os="ios">
+            <h3>아이폰 · 아이패드</h3>
+            <ol>
+              <li><strong>공유 버튼</strong>(네모에서 화살표가 나오는 모양)을 누릅니다.</li>
+              <li>목록을 내려 <strong>홈 화면에 추가</strong>를 누릅니다.</li>
+              <li>오른쪽 위의 <strong>추가</strong>를 누릅니다.</li>
+            </ol>
+          </div>
+        </div>
+      </details>
+
+      <details id="filterBox">
+        <summary>Brave에 광고 필터 넣기</summary>
+        <div class="panel">
+          <p>아래 주소를 Brave에 한 번만 등록하면, 필터가 바뀔 때마다 알아서 받아 옵니다.</p>
+          <div class="copy-row">
+            <code id="filterUrl"></code>
+            <button type="button" data-copy="filterUrl">복사</button>
+          </div>
+
+          <h3>PC</h3>
           <ol>
-            <li>오른쪽 아래(또는 위)의 <strong>⋮ 메뉴</strong>를 엽니다.</li>
-            <li><strong>홈 화면에 추가</strong> 또는 <strong>앱 설치</strong>를 누릅니다.</li>
-            <li><strong>설치</strong>를 눌러 마칩니다.</li>
+            <li>주소창에 아래 주소를 붙여 넣어 엽니다.
+              <div class="copy-row">
+                <code id="settingsUrl">brave://settings/shields/filters</code>
+                <button type="button" data-copy="settingsUrl">복사</button>
+              </div>
+            </li>
+            <li><strong>사용자 지정 필터 목록 추가</strong> 칸에 필터 주소를 붙여 넣고 <strong>추가</strong>를 누릅니다.</li>
           </ol>
-        </div>
-        <div data-os="ios">
-          <h3>아이폰 · 아이패드</h3>
+
+          <h3>스마트폰</h3>
           <ol>
-            <li><strong>공유 버튼</strong>(네모에서 화살표가 나오는 모양)을 누릅니다.</li>
-            <li>목록을 내려 <strong>홈 화면에 추가</strong>를 누릅니다.</li>
-            <li>오른쪽 위의 <strong>추가</strong>를 누릅니다.</li>
+            <li><strong>설정 → Brave Shields 및 개인정보 보호 → 콘텐츠 필터링</strong>으로 들어갑니다.</li>
+            <li><strong>사용자 지정 필터 목록 추가</strong>에 필터 주소를 붙여 넣습니다.</li>
           </ol>
+          <p>Brave 버전에 따라 메뉴 이름이 조금 다를 수 있습니다. 배너가 계속 보이면 같은 화면에서 목록을 <strong>지금 업데이트</strong>해 보세요.</p>
         </div>
-      </div>
-    </details>
-
-    <details id="filterBox">
-      <summary>Brave에 광고 필터 넣기</summary>
-      <div class="panel">
-        <p>아래 주소를 Brave에 한 번만 등록하면, 필터가 바뀔 때마다 자동으로 받아 옵니다.</p>
-        <div class="copy-row">
-          <code id="filterUrl"></code>
-          <button type="button" data-copy="filterUrl">복사</button>
-        </div>
-
-        <h3>PC</h3>
-        <ol>
-          <li>주소창에 아래 주소를 붙여 넣어 엽니다.
-            <div class="copy-row">
-              <code id="settingsUrl">brave://settings/shields/filters</code>
-              <button type="button" data-copy="settingsUrl">복사</button>
-            </div>
-          </li>
-          <li><strong>사용자 지정 필터 목록 추가</strong> 칸에 위 필터 주소를 붙여 넣고 <strong>추가</strong>를 누릅니다.</li>
-        </ol>
-
-        <h3>스마트폰</h3>
-        <ol>
-          <li><strong>설정 → Brave Shields 및 개인정보 보호 → 콘텐츠 필터링</strong>으로 들어갑니다.</li>
-          <li><strong>사용자 지정 필터 목록 추가</strong>에 위 필터 주소를 붙여 넣습니다.</li>
-        </ol>
-        <p>Brave 버전에 따라 메뉴 이름이 조금 다를 수 있습니다. 배너가 계속 보이면 같은 화면에서 목록을 <strong>지금 업데이트</strong>해 보세요.</p>
-      </div>
-    </details>
+      </details>
+    </section>
   </main>
 
   <script>
@@ -449,7 +477,7 @@
           card.host.textContent = hostOf(url);
         }
         card.state.textContent =
-          { checking: "· 확인 중", ok: "· 접속 가능", fail: "· 확인 실패", going: "· 이동 중" }[state] || "";
+          { checking: "신호 찾는 중", ok: "수신 양호", fail: "신호 없음", going: "채널 전환 중" }[state] || "";
         card.help.hidden = state !== "fail";
       };
 
@@ -477,7 +505,7 @@
         const when = sites.updated ? new Date(sites.updated) : null;
         $("#updated").textContent =
           when && !Number.isNaN(when.getTime())
-            ? `주소 목록 갱신: ${when.toLocaleDateString("ko-KR", { month: "long", day: "numeric" })}`
+            ? `채널 목록 ${when.toLocaleDateString("ko-KR", { month: "numeric", day: "numeric" })} 갱신`
             : "";
         await Promise.all(Object.values(cards).map((card) => resolveSite(card, sites[card.key] || {})));
       };
@@ -488,7 +516,7 @@
           if (card.el.dataset.state !== "checking" || !card.pending) return;
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
           event.preventDefault();
-          card.state.textContent = "· 주소 확인 후 이동";
+          card.state.textContent = "신호 잡는 대로 전환";
           const url = await card.pending;
           if (url) {
             render(card, "going", url);
@@ -510,6 +538,14 @@
       window.addEventListener("pageshow", (event) => { if (event.persisted) refresh(); });
 
       refresh();
+
+      // ── 화면 오른쪽 위 시계 ──
+      const clock = $("#clock");
+      const tick = () => {
+        clock.textContent = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false });
+      };
+      tick();
+      setInterval(tick, 15000);
 
       // ── 홈 화면 설치 ──
       const installBox = $("#installBox");
