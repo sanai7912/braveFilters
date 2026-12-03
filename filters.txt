@@ -2,7 +2,7 @@
 ! Description: 티비몬·짭플릭스의 배너 광고를 숨기는 Brave 필터
 ! Homepage: https://sanai7912.github.io/braveFilters/
 ! Expires: 1 day
-! Version: 2026.12.03.2
+! Version: 2026.12.03.3
 
 ! ── 1. 배너 이미지 요청 차단 ─────────────────────────────
 ! 사이트 주소나 이미지 서버가 바뀌어도 경로(/data/banner/)는 그대로라서
@@ -33,6 +33,8 @@
 ! 광고 이미지 서버가 일반 썸네일과 같아서 요청 차단 대신 틀을 숨긴다.
 ##div#advertiseMain
 ##.pp-container:has(.pp-wrap)
+! 첫 화면에 뜨는 광고 팝업 ("오늘 그만보기"가 붙은 창)
+##.popup_mdd
 
 ! ── 6. 짭플릭스: 그 밖의 불필요한 영역 ───────────────────
 ! 외부 사이트로 보내는 메뉴(스포츠·성인)
