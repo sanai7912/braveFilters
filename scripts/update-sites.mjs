@@ -84,27 +84,32 @@ async function resolveZzapflix(prev) {
       found.push(`https://${m[1].toLowerCase()}/`);
     }
   }
+  console.log(`  안내 페이지: ${guide ? guide.status : "접속 실패"}, 찾은 주소 ${uniq(found).length}개`);
+
+  // 안내 페이지에 올라온 주소는 그 자체가 공식 안내이므로 그대로 믿는다.
+  // (본 사이트가 자동 접속을 막아 여기서는 살아 있는지 확인할 수 없는 경우가 많다.)
+  const listed = uniq(found).sort((a, b) => numOf(b) - numOf(a));
+  if (listed.length > 0) {
+    return { url: listed[0], candidates: listed.slice(0, 3) };
+  }
+
+  // 안내 페이지를 못 읽었으면, 알려진 번호와 그다음 번호들 중 살아 있는 것을 찾는다.
   const known = uniq([prev.url, ...(prev.candidates ?? [])].filter(Boolean));
   const max = Math.max(0, ...known.map(numOf));
   const guesses = [];
   if (max > 0) {
     for (let n = max + 1; n <= max + LOOKAHEAD; n++) guesses.push(`https://zzap${n}.com/`);
   }
-
-  const all = uniq([...found, ...known, ...guesses]);
   const alive = [];
   await Promise.all(
-    all.map(async (url) => {
+    uniq([...known, ...guesses]).map(async (url) => {
       if (await isZzapAlive(url)) alive.push(url);
     }),
   );
   if (alive.length === 0) return null;
 
   alive.sort((a, b) => numOf(b) - numOf(a));
-  // 안내 페이지에 올라온 주소를 우선하고, 없으면 살아 있는 것 중 가장 큰 번호를 쓴다.
-  const listed = alive.filter((u) => found.includes(u));
-  const current = listed[0] ?? alive[0];
-  return { url: current, candidates: [current, ...alive.filter((u) => u !== current)].slice(0, 3) };
+  return { url: alive[0], candidates: alive.slice(0, 3) };
 }
 
 // ── 실행 ───────────────────────────────────────────────
