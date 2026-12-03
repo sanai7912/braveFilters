@@ -294,7 +294,7 @@
         <span class="ch-go" aria-hidden="true"></span>
       </a>
       <div class="help" data-help="tvmon" hidden>
-        열리는 주소를 찾지 못했습니다. 주소가 또 바뀌었을 수 있으니
+        접속 여부를 미리 확인하지 못했습니다. 위 채널을 눌러 보고, 열리지 않으면
         <a href="https://t.me/s/tvmon_noti" target="_blank" rel="noreferrer">티비몬 공지 채널</a>에서 새 주소를 확인해 보세요.
       </div>
 
@@ -311,7 +311,7 @@
         <span class="ch-go" aria-hidden="true"></span>
       </a>
       <div class="help" data-help="zzapflix" hidden>
-        열리는 주소를 찾지 못했습니다.
+        접속 여부를 미리 확인하지 못했습니다. 위 채널을 눌러 보고, 열리지 않으면
         <a href="https://linkchak.com/" target="_blank" rel="noreferrer">주소 안내 페이지</a>에서 새 주소를 확인해 보세요.
       </div>
     </section>
@@ -477,7 +477,7 @@
           card.host.textContent = hostOf(url);
         }
         card.state.textContent =
-          { checking: "신호 찾는 중", ok: "수신 양호", fail: "신호 없음", going: "채널 전환 중" }[state] || "";
+          { checking: "신호 찾는 중", ok: "수신 양호", fail: "확인 안 됨 · 눌러서 이동", going: "채널 전환 중" }[state] || "";
         card.help.hidden = state !== "fail";
       };
 
