@@ -2,7 +2,7 @@
 ! Description: 티비몬·짭플릭스의 배너 광고를 숨기는 Brave 필터
 ! Homepage: https://sanai7912.github.io/braveFilters/
 ! Expires: 1 day
-! Version: 2026.12.03
+! Version: 2026.12.03.2
 
 ! ── 1. 배너 이미지 요청 차단 ─────────────────────────────
 ! 사이트 주소나 이미지 서버가 바뀌어도 경로(/data/banner/)는 그대로라서
@@ -28,13 +28,22 @@
 ! 댓글 영역
 ##section#bo_vc
 
-! ── 5. 이전 규칙 (2026-12 현재 페이지에서 대상 확인 안 됨) ──
-! 짭플릭스용으로 보이며, 사이트가 자동 접속을 막아 확인하지 못해 그대로 둔다.
+! ── 5. 짭플릭스: 배너 묶음 ────────────────────────────────
+! 홈·목록·모바일 홈에서 광고 14개가 모두 이 틀 안에 들어 있다. (2026-12 확인)
+! 광고 이미지 서버가 일반 썸네일과 같아서 요청 차단 대신 틀을 숨긴다.
+##div#advertiseMain
+##.pp-container:has(.pp-wrap)
+
+! ── 6. 짭플릭스: 그 밖의 불필요한 영역 ───────────────────
+! 외부 사이트로 보내는 메뉴(스포츠·성인)
+##div.snb-list[onclick*="linkchak.com"]
+! 회원가입·로그인 버튼
+##div.members-profile-master div.guest-join
+##div.members-profile-master div.guest-login
+
+! ── 7. 이전 규칙 (2026-12 현재 대상 확인 안 됨, 재생 페이지용일 수 있어 유지) ──
 ##.partner-banner-content
 ##.partner-banner-flex
 ##.video-long-banner
-##div.snb-list[onclick*="linkchak.com"]
-##div.members-profile-master div.guest-join
-##div.members-profile-master div.guest-login
 ##li.full.pc-only
 ##li.full.mobile-only
