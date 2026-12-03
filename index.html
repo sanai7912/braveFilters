@@ -2,282 +2,565 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>티비몬</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>TV보기</title>
+  <meta name="description" content="티비몬·짭플릭스 현재 주소로 바로 이동" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)" />
 
-  <!-- Android용: manifest -->
-  <link rel="manifest" href="/braveFilters/manifest.json">
-
-  <!-- iOS용: 아이콘 & 이름 -->
-  <link rel="apple-touch-icon" href="/braveFilters/icons/apple-touch-icon.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Brave Filters">
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-white-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="TV보기" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
   <style>
-    /* Google Fonts에서 Noto Sans KR 폰트 가져오기 */
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
-
     :root {
-      --bg-color: #1a1a1a;
-      --primary-color: #2a2a2a;
-      --secondary-color: #3a3a3a;
-      --accent-color: #007bff;
-      --text-color: #e0e0e0;
-      --border-radius: 12px;
-      --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-      --transition-speed: 0.3s;
+      --bg: #0e1116;
+      --surface: #171b22;
+      --surface-2: #1f242d;
+      --line: #2a303b;
+      --text: #eef0f4;
+      --muted: #98a1b0;
+      --accent: #5b9dff;
+      --ok: #3ecf8e;
+      --warn: #f2b84b;
+      --bad: #f2777a;
+      --radius: 16px;
+      --tvmon: #3ecf8e;
+      --zzap: #f2777a;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f4f5f7;
+        --surface: #ffffff;
+        --surface-2: #f0f2f5;
+        --line: #e1e4ea;
+        --text: #171b22;
+        --muted: #636c7b;
+        --accent: #2563eb;
+        --ok: #12925c;
+        --warn: #a86a00;
+        --bad: #c93a3e;
+        --tvmon: #12925c;
+        --zzap: #c93a3e;
+      }
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html { -webkit-text-size-adjust: 100%; }
+
     body {
-      font-family: 'Noto Sans KR', sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-color);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
+        "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      min-height: 100dvh;
+      padding:
+        max(28px, env(safe-area-inset-top))
+        max(18px, env(safe-area-inset-right))
+        max(28px, env(safe-area-inset-bottom))
+        max(18px, env(safe-area-inset-left));
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    main { width: 100%; max-width: 440px; margin: 0 auto; }
+
+    header { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+    header img { width: 44px; height: 44px; border-radius: 11px; background: #fff; flex: none; }
+    header h1 { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+    header p { font-size: 13px; color: var(--muted); }
+
+    /* ── 사이트 카드 ── */
+    .sites { display: grid; gap: 12px; }
+
+    .site {
+      position: relative;
       display: flex;
-      justify-content: center;
       align-items: center;
-      min-height: 100vh;
-      padding: 20px;
+      gap: 14px;
+      padding: 18px 16px 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: inherit;
+      text-decoration: none;
+      overflow: hidden;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+    .site::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: var(--brand);
+    }
+    .site[data-site="tvmon"] { --brand: var(--tvmon); }
+    .site[data-site="zzapflix"] { --brand: var(--zzap); }
+    .site:hover { border-color: var(--brand); }
+    .site:active { transform: scale(0.985); background: var(--surface-2); }
+    .site:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
-    .container {
-      width: 100%;
-      max-width: 400px;
-      background-color: var(--primary-color);
-      border-radius: var(--border-radius);
-      box-shadow: var(--box-shadow);
-      padding: 30px;
-      text-align: center;
-      border: 1px solid var(--secondary-color);
-    }
-
-    header h1 { font-size: 24px; font-weight: 700; margin-bottom: 10px; }
-    header p { font-size: 14px; color: #a0a0a0; margin-bottom: 30px; }
-
-    .button-group { display: flex; gap: 15px; margin-bottom: 25px; }
-
-    .btn {
-      flex: 1;
-      padding: 15px 20px;
-      border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all var(--transition-speed) ease;
-      color: #fff;
-      background-color: var(--accent-color);
-      letter-spacing: 0.5px;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(0, 123, 255, 0.2);
-      filter: brightness(1.1);
-    }
-
-    .btn-tvmon { background: linear-gradient(45deg, #28a745, #218838); }
-    .btn-tvmon:hover { box-shadow: 0 6px 20px rgba(40, 167, 69, 0.2); }
-
-    .btn-zzapflix { background: linear-gradient(45deg, #dc3545, #c82333); }
-    .btn-zzapflix:hover { box-shadow: 0 6px 20px rgba(220, 53, 69, 0.2); }
-
-    .status-box {
-      background-color: var(--secondary-color);
-      border-radius: 8px;
-      padding: 20px;
-      min-height: 100px;
+    .site-body { flex: 1; min-width: 0; }
+    .site-name { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+    .site-meta {
       display: flex;
-      flex-direction: column;
-      justify-content: center;
       align-items: center;
-      transition: background-color var(--transition-speed) ease;
+      gap: 7px;
+      margin-top: 3px;
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
     }
+    .site-host { overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+    .site-state { flex: none; }
 
-    .status-message {
-      font-size: 15px;
-      margin-bottom: 15px;
+    .dot {
+      flex: none;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .site[data-state="checking"] .dot { background: var(--warn); animation: pulse 1s ease-in-out infinite; }
+    .site[data-state="ok"] .dot { background: var(--ok); }
+    .site[data-state="fail"] .dot { background: var(--bad); }
+    @keyframes pulse { 50% { opacity: 0.25; } }
+
+    .chev { flex: none; width: 22px; height: 22px; color: var(--muted); }
+    .site[data-state="going"] .chev { animation: nudge 0.6s ease-in-out infinite; color: var(--brand); }
+    @keyframes nudge { 50% { transform: translateX(4px); } }
+
+    /* 확인 실패 시 안내 */
+    .help {
+      margin-top: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+    }
+    .help a { color: var(--accent); }
+
+    .toolbar {
       display: flex;
+      justify-content: space-between;
       align-items: center;
       gap: 10px;
+      margin: 12px 2px 26px;
+      font-size: 12px;
+      color: var(--muted);
     }
 
-    .loader {
-      width: 16px;
-      height: 16px;
-      border: 2px solid #fff;
-      border-bottom-color: transparent;
-      border-radius: 50%;
-      display: none; /* Initially hidden */
-      animation: rotation 1s linear infinite;
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.12s ease;
     }
+    button:hover { background: var(--surface-2); }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.primary:hover { filter: brightness(1.08); background: var(--accent); }
+    button.ghost { border-color: transparent; background: none; color: var(--muted); padding: 6px 8px; }
 
-    @keyframes rotation {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+    /* ── 접이식 안내 ── */
+    details {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
     }
+    summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 15px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: var(--radius);
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-right: 2px solid var(--muted);
+      border-bottom: 2px solid var(--muted);
+      transform: rotate(45deg);
+      transition: transform 0.15s ease;
+      margin-right: 4px;
+    }
+    details[open] summary::after { transform: rotate(-135deg); }
+    .panel { padding: 0 16px 16px; font-size: 14px; color: var(--muted); }
+    .panel p + p { margin-top: 8px; }
+    .panel ol + p { margin-top: 12px; }
+    .panel strong { color: var(--text); font-weight: 600; }
+    .panel ol { margin: 10px 0 0 18px; display: grid; gap: 6px; }
+    .panel h3 { margin-top: 14px; font-size: 13px; color: var(--text); font-weight: 600; }
 
-    .btn-cancel {
-      background-color: #6c757d;
-      padding: 8px 20px;
-      display: none; /* Initially hidden */
+    .copy-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      margin-top: 8px;
     }
-    .btn-cancel:hover { background-color: #5a6268; }
+    .copy-row code {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 11px;
+      font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .copy-row button { flex: none; }
+
+    [hidden] { display: none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
   </style>
 </head>
 <body>
-
-  <div class="container">
+  <main>
     <header>
-      <h1>바로가기 도우미</h1>
-      <p>원하는 사이트 버튼을 클릭하세요.</p>
+      <img src="icons/icon-white-192.png" alt="" width="44" height="44" />
+      <div>
+        <h1>TV보기</h1>
+        <p>지금 열리는 주소를 찾아 바로 이동합니다</p>
+      </div>
     </header>
 
-    <div class="button-group">
-      <button class="btn btn-tvmon" id="tvmonBtn">티비몬</button>
-      <button class="btn btn-zzapflix" id="zzapflixBtn">짭플릭스</button>
+    <section class="sites" aria-label="사이트 바로가기">
+      <a class="site" data-site="tvmon" data-state="checking" href="https://tvmon1.com/" rel="noreferrer">
+        <div class="site-body">
+          <div class="site-name">티비몬</div>
+          <div class="site-meta">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="site-host">tvmon1.com</span>
+            <span class="site-state" role="status">· 확인 중</span>
+          </div>
+        </div>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+      </a>
+      <div class="help" data-help="tvmon" hidden>
+        열리는 주소를 찾지 못했습니다. 주소가 또 바뀌었을 수 있으니
+        <a href="https://t.me/s/tvmon_noti" target="_blank" rel="noreferrer">티비몬 공지 채널</a>에서 새 주소를 확인해 보세요.
+      </div>
+
+      <a class="site" data-site="zzapflix" data-state="checking" href="https://zzap208.com/" rel="noreferrer">
+        <div class="site-body">
+          <div class="site-name">짭플릭스</div>
+          <div class="site-meta">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="site-host">zzap208.com</span>
+            <span class="site-state" role="status">· 확인 중</span>
+          </div>
+        </div>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+      </a>
+      <div class="help" data-help="zzapflix" hidden>
+        열리는 주소를 찾지 못했습니다.
+        <a href="https://linkchak.com/" target="_blank" rel="noreferrer">주소 안내 페이지</a>에서 새 주소를 확인해 보세요.
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <span id="updated"></span>
+      <button class="ghost" id="recheck" type="button">다시 확인</button>
     </div>
 
-    <div class="status-box">
-      <div id="statusMessage" class="status-message">
-        <div id="loader" class="loader"></div>
-        <span id="statusText">대기 중...</span>
+    <details id="installBox">
+      <summary>홈 화면에 앱으로 추가</summary>
+      <div class="panel">
+        <p>홈 화면에 아이콘을 만들어 두면 앱처럼 한 번에 열 수 있습니다.</p>
+        <p id="installAction" hidden><button class="primary" id="installBtn" type="button">지금 설치</button></p>
+        <div data-os="android">
+          <h3>안드로이드 (Brave · Chrome)</h3>
+          <ol>
+            <li>오른쪽 아래(또는 위)의 <strong>⋮ 메뉴</strong>를 엽니다.</li>
+            <li><strong>홈 화면에 추가</strong> 또는 <strong>앱 설치</strong>를 누릅니다.</li>
+            <li><strong>설치</strong>를 눌러 마칩니다.</li>
+          </ol>
+        </div>
+        <div data-os="ios">
+          <h3>아이폰 · 아이패드</h3>
+          <ol>
+            <li><strong>공유 버튼</strong>(네모에서 화살표가 나오는 모양)을 누릅니다.</li>
+            <li>목록을 내려 <strong>홈 화면에 추가</strong>를 누릅니다.</li>
+            <li>오른쪽 위의 <strong>추가</strong>를 누릅니다.</li>
+          </ol>
+        </div>
       </div>
-      <button class="btn btn-cancel" id="cancelBtn">취소</button>
-    </div>
-  </div>
+    </details>
+
+    <details id="filterBox">
+      <summary>Brave에 광고 필터 넣기</summary>
+      <div class="panel">
+        <p>아래 주소를 Brave에 한 번만 등록하면, 필터가 바뀔 때마다 자동으로 받아 옵니다.</p>
+        <div class="copy-row">
+          <code id="filterUrl"></code>
+          <button type="button" data-copy="filterUrl">복사</button>
+        </div>
+
+        <h3>PC</h3>
+        <ol>
+          <li>주소창에 아래 주소를 붙여 넣어 엽니다.
+            <div class="copy-row">
+              <code id="settingsUrl">brave://settings/shields/filters</code>
+              <button type="button" data-copy="settingsUrl">복사</button>
+            </div>
+          </li>
+          <li><strong>사용자 지정 필터 목록 추가</strong> 칸에 위 필터 주소를 붙여 넣고 <strong>추가</strong>를 누릅니다.</li>
+        </ol>
+
+        <h3>스마트폰</h3>
+        <ol>
+          <li><strong>설정 → Brave Shields 및 개인정보 보호 → 콘텐츠 필터링</strong>으로 들어갑니다.</li>
+          <li><strong>사용자 지정 필터 목록 추가</strong>에 위 필터 주소를 붙여 넣습니다.</li>
+        </ol>
+        <p>Brave 버전에 따라 메뉴 이름이 조금 다를 수 있습니다. 배너가 계속 보이면 같은 화면에서 목록을 <strong>지금 업데이트</strong>해 보세요.</p>
+      </div>
+    </details>
+  </main>
 
   <script>
-    const tvmonBtn = document.getElementById('tvmonBtn');
-    const zzapflixBtn = document.getElementById('zzapflixBtn');
-    const cancelBtn = document.getElementById('cancelBtn');
-    const statusText = document.getElementById('statusText');
-    const loader = document.getElementById('loader');
+    (() => {
+      "use strict";
 
-    let abortController;
-    let timeoutId;
+      // 저장소에 올라 있는 주소 목록. GitHub Actions 가 6시간마다 갱신한다.
+      const SITES_SOURCES = [
+        "sites.json",
+        "https://raw.githubusercontent.com/sanai7912/braveFilters/main/sites.json",
+      ];
+      // 목록을 못 받아 왔을 때 쓰는 기본값
+      const DEFAULTS = {
+        tvmon: ["https://tvmon1.com/", "https://tvmon2.com/"],
+        zzapflix: ["https://zzap208.com/"],
+      };
+      const PROBE_TIMEOUT = 5000;
+      const LOOKAHEAD = 2; // 알려진 번호 다음으로 몇 개 더 확인할지
+      const STORE_KEY = "tvbogi:lastGood";
 
-    // 공통: 상태 표시
-    const updateStatus = (message, isLoading = false) => {
-      statusText.textContent = message;
-      loader.style.display = isLoading ? 'inline-block' : 'none';
-      cancelBtn.style.display = isLoading ? 'block' : 'none';
-    };
+      const $ = (sel) => document.querySelector(sel);
+      const hostOf = (url) => new URL(url).hostname;
+      const uniq = (list) => [...new Set(list.filter(Boolean))];
 
-    // 공통: 타임아웃 적용 fetch
-    const fetchWithTimeout = (url, options = {}, ms = 10000) => {
-      const controller = new AbortController();
-      const { signal } = controller;
-      const merged = { ...options, signal };
+      const store = {
+        read() {
+          try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch { return {}; }
+        },
+        write(key, url) {
+          try { localStorage.setItem(STORE_KEY, JSON.stringify({ ...this.read(), [key]: url })); } catch {}
+        },
+      };
 
-      // 외부에서 취소 가능하도록 최신 controller 보관
-      abortController = controller;
+      // 주소 끝 번호를 하나씩 올린 후보 (tvmon1 → tvmon2, zzap208 → zzap209 …)
+      const nextNumbered = (url) => {
+        const out = [];
+        const u = new URL(url);
+        const m = u.hostname.match(/^(.*?)(\d+)(\.[a-z]+)$/i);
+        if (!m) return out;
+        for (let i = 1; i <= LOOKAHEAD; i++) out.push(`https://${m[1]}${Number(m[2]) + i}${m[3]}/`);
+        return out;
+      };
 
-      // 타임아웃
-      timeoutId = setTimeout(() => controller.abort(), ms);
-      return fetch(url, merged).finally(() => clearTimeout(timeoutId));
-    };
+      // 사이트의 파비콘이 이미지로 열리면 살아 있는 것으로 본다.
+      // (주소가 남의 손에 넘어가 광고 페이지로 바뀐 경우는 대부분 여기서 걸러진다.)
+      const probe = (url) =>
+        new Promise((resolve) => {
+          const img = new Image();
+          const done = (ok) => { clearTimeout(timer); img.onload = img.onerror = null; resolve(ok); };
+          const timer = setTimeout(() => { img.src = ""; done(false); }, PROBE_TIMEOUT);
+          img.referrerPolicy = "no-referrer";
+          img.onload = () => done(img.naturalWidth > 0);
+          img.onerror = () => done(false);
+          img.src = `${url}favicon.ico?_=${Date.now()}`;
+        });
 
-    // 대상 사이트 설정
-    const sites = {
-      tvmon: {
-        name: "티비몬",
-        // 요구사항: 항상 tvmon.site로 바로 이동
-        directUrl: "https://tvmon.site/"
-      },
-      zzapflix: {
-        name: "짭플릭스",
-        // CORS 프록시로 링크 모음 페이지를 가져옴
-        fetchUrl: "https://api.allorigins.win/raw?url=https://linkchak.com/index.html",
-        // 정규식: http/https 모두 허용, 숫자 캡처 (예: https://zzap171.com/)
-        pattern: /^https?:\/\/zzap(\d+)\.com\/?$/i,
-        // ✅ 루트로만 이동 (경로/쿼리 제거)
-        buildUrl: (base) => {
-          const u = new URL(base);
-          u.pathname = "/";
-          u.search = "";
-          u.hash = "";
-          return u.toString();
+      // 우선순위가 높은 후보부터, 그 앞의 후보가 모두 실패로 끝난 시점에 바로 확정한다.
+      const firstAlive = (urls) =>
+        new Promise((resolve) => {
+          const result = new Array(urls.length).fill(null);
+          const settle = () => {
+            for (let i = 0; i < urls.length; i++) {
+              if (result[i] === null) return;
+              if (result[i]) return resolve(urls[i]);
+            }
+            resolve(null);
+          };
+          if (urls.length === 0) return resolve(null);
+          urls.forEach((url, i) => probe(url).then((ok) => { result[i] = ok; settle(); }));
+        });
+
+      const fetchSites = async () => {
+        const results = await Promise.all(
+          SITES_SOURCES.map((src) =>
+            fetch(src, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+          ),
+        );
+        // 둘 중 더 최근에 갱신된 쪽을 쓴다.
+        return results.filter(Boolean).sort((a, b) => String(b.updated).localeCompare(String(a.updated)))[0] || {};
+      };
+
+      const cards = {};
+      document.querySelectorAll(".site").forEach((el) => {
+        const key = el.dataset.site;
+        cards[key] = {
+          key,
+          el,
+          host: el.querySelector(".site-host"),
+          state: el.querySelector(".site-state"),
+          help: document.querySelector(`[data-help="${key}"]`),
+          pending: null,
+        };
+      });
+
+      const render = (card, state, url) => {
+        card.el.dataset.state = state;
+        if (url) {
+          card.el.href = url;
+          card.host.textContent = hostOf(url);
         }
-      }
-    };
+        card.state.textContent =
+          { checking: "· 확인 중", ok: "· 접속 가능", fail: "· 확인 실패", going: "· 이동 중" }[state] || "";
+        card.help.hidden = state !== "fail";
+      };
 
-    // 티비몬: 단순 이동
-    const goTvmon = () => {
-      updateStatus("티비몬으로 이동합니다...", true);
-      // 약간의 UX 지연(로더 표시) 후 이동
-      setTimeout(() => {
-        window.location.href = sites.tvmon.directUrl;
-      }, 300);
-    };
+      const resolveSite = (card, listed) => {
+        const last = store.read()[card.key];
+        const base = uniq([listed.url, ...(listed.candidates || []), last, ...DEFAULTS[card.key]]);
+        const candidates = uniq([...base, ...base.flatMap(nextNumbered)]);
+        render(card, "checking", candidates[0]);
 
-    // 짭플릭스: 최신 주소(최대 숫자) 선택 후 루트로 이동
-    const goZzapflix = async () => {
-      try {
-        updateStatus("짭플릭스 사이트에 접속 중...", true);
-
-        const response = await fetchWithTimeout(sites.zzapflix.fetchUrl, {}, 10000);
-        if (!response.ok) throw new Error(`HTTP 에러! 상태: ${response.status}`);
-
-        updateStatus("최신 주소를 찾는 중...", true);
-        const html = await response.text();
-
-        // 1차: DOM 파싱 후 a 태그 href에서 검색
-        const parser = new DOMParser();
-        const doc = parser.parseFromString(html, "text/html");
-        const links = Array.from(doc.querySelectorAll("a"));
-
-        const candidates = [];
-
-        for (const a of links) {
-          const val = a.href || "";
-          const m = val.match(sites.zzapflix.pattern);
-          if (m) candidates.push({ num: parseInt(m[1], 10), url: m[0] });
-        }
-
-        // 2차(백업): a 태그에서 못 찾으면 HTML 전체 문자열에서 정규식 매치
-        if (candidates.length === 0) {
-          const re = new RegExp(sites.zzapflix.pattern, "gi");
-          let m;
-          while ((m = re.exec(html)) !== null) {
-            candidates.push({ num: parseInt(m[1], 10), url: m[0] });
+        card.pending = firstAlive(candidates).then((url) => {
+          if (url) {
+            store.write(card.key, url);
+            render(card, "ok", url);
+          } else {
+            render(card, "fail", candidates[0]);
           }
-        }
+          return url;
+        });
+        return card.pending;
+      };
 
-        if (candidates.length > 0) {
-          // 숫자 최댓값(최신) 선택
-          candidates.sort((a, b) => b.num - a.num);
-          const newest = candidates[0].url.replace(/^http:/i, "https:"); // http 나오면 https로 통일
-          const finalUrl = sites.zzapflix.buildUrl(newest.endsWith("/") ? newest : newest + "/");
-          updateStatus("최신 주소를 찾았습니다. 이동합니다!");
-          window.location.href = finalUrl;
-        } else {
-          updateStatus("유효한 짭플릭스 주소를 찾지 못했습니다.", false);
-        }
-      } catch (error) {
-        if (error.name === "AbortError") {
-          updateStatus("작업이 사용자에 의해 취소되었습니다.", false);
-        } else {
-          console.error("오류 발생:", error);
-          updateStatus("오류가 발생했습니다. 다시 시도해주세요.", false);
-        }
-      }
-    };
+      const refresh = async () => {
+        Object.values(cards).forEach((card) => render(card, "checking"));
+        const sites = await fetchSites();
+        const when = sites.updated ? new Date(sites.updated) : null;
+        $("#updated").textContent =
+          when && !Number.isNaN(when.getTime())
+            ? `주소 목록 갱신: ${when.toLocaleDateString("ko-KR", { month: "long", day: "numeric" })}`
+            : "";
+        await Promise.all(Object.values(cards).map((card) => resolveSite(card, sites[card.key] || {})));
+      };
 
-    // 이벤트 바인딩
-    tvmonBtn.addEventListener("click", goTvmon);
-    zzapflixBtn.addEventListener("click", goZzapflix);
+      // 확인이 끝나기 전에 누르면, 끝날 때까지 기다렸다가 찾은 주소로 이동한다.
+      Object.values(cards).forEach((card) => {
+        card.el.addEventListener("click", async (event) => {
+          if (card.el.dataset.state !== "checking" || !card.pending) return;
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+          event.preventDefault();
+          card.state.textContent = "· 주소 확인 후 이동";
+          const url = await card.pending;
+          if (url) {
+            render(card, "going", url);
+            location.href = url;
+          }
+        });
+      });
 
-    cancelBtn.addEventListener("click", () => {
-      try {
-        if (abortController) abortController.abort();
-        if (timeoutId) clearTimeout(timeoutId);
-      } finally {
-        updateStatus("작업이 취소되었습니다.", false);
-      }
-    });
+      $("#recheck").addEventListener("click", refresh);
+      // 다른 앱에 갔다가 돌아왔을 때 오래된 결과를 보여 주지 않도록 다시 확인한다.
+      let lastRun = Date.now();
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && Date.now() - lastRun > 5 * 60 * 1000) {
+          lastRun = Date.now();
+          refresh();
+        }
+      });
+      // 뒤로 가기로 돌아왔을 때 "이동 중" 표시가 남지 않게 한다.
+      window.addEventListener("pageshow", (event) => { if (event.persisted) refresh(); });
+
+      refresh();
+
+      // ── 홈 화면 설치 ──
+      const installBox = $("#installBox");
+      const standalone =
+        window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+      if (standalone) installBox.hidden = true;
+
+      const ua = navigator.userAgent;
+      const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const isAndroid = /Android/.test(ua);
+      if (isIOS) installBox.querySelector('[data-os="android"]').hidden = true;
+      if (isAndroid) installBox.querySelector('[data-os="ios"]').hidden = true;
+
+      let installPrompt = null;
+      window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault();
+        installPrompt = event;
+        $("#installAction").hidden = false;
+      });
+      $("#installBtn").addEventListener("click", async () => {
+        if (!installPrompt) return;
+        installPrompt.prompt();
+        await installPrompt.userChoice.catch(() => null);
+        installPrompt = null;
+        $("#installAction").hidden = true;
+      });
+      window.addEventListener("appinstalled", () => { installBox.hidden = true; });
+
+      // ── 필터 주소 복사 ──
+      $("#filterUrl").textContent = new URL("filters.txt", location.href).href;
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const text = document.getElementById(btn.dataset.copy).textContent.trim();
+          let ok = false;
+          try {
+            await navigator.clipboard.writeText(text);
+            ok = true;
+          } catch {
+            const range = document.createRange();
+            range.selectNodeContents(document.getElementById(btn.dataset.copy));
+            const sel = getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+            try { ok = document.execCommand("copy"); } catch {}
+          }
+          const label = btn.textContent;
+          btn.textContent = ok ? "복사됨" : "직접 복사";
+          setTimeout(() => { btn.textContent = label; }, 1500);
+        });
+      });
+    })();
   </script>
-
 </body>
 </html>

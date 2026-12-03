@@ -1,13 +1,40 @@
+! Title: TV보기 배너 필터
+! Description: 티비몬·짭플릭스의 배너 광고를 숨기는 Brave 필터
+! Homepage: https://sanai7912.github.io/braveFilters/
+! Expires: 1 day
+! Version: 2026.12.03
+
+! ── 1. 배너 이미지 요청 차단 ─────────────────────────────
+! 사이트 주소나 이미지 서버가 바뀌어도 경로(/data/banner/)는 그대로라서
+! 도메인 대신 경로로 막는다.
+/data/banner/$image
+
+! ── 2. 방문 추적 스크립트 ────────────────────────────────
+||whoas.xyz^
+
+! ── 3. 티비몬: 배너 주소를 가진 요소 숨김 ────────────────
+! 클래스 이름이 바뀌어도 "배너 이미지를 담고 있는 칸"이면 숨긴다.
+##li:has(> a > div > img[src*="/data/banner/"])
+##.banner-item:has(img[src*="/data/banner/"])
+! 배너가 들어가는 틀 (빈 여백까지 제거)
+##.banner_wrap2
+##.banner-area:has(.banner-item)
+
+! ── 4. 티비몬: 그 밖의 불필요한 영역 ─────────────────────
+! 상단 공지 줄
+###body_wrap > .notice
+! 로그인 버튼
+##div#header_wrap a.btn_login[href="/login"]
+! 댓글 영역
+##section#bo_vc
+
+! ── 5. 이전 규칙 (2026-12 현재 페이지에서 대상 확인 안 됨) ──
+! 짭플릭스용으로 보이며, 사이트가 자동 접속을 막아 확인하지 못해 그대로 둔다.
 ##.partner-banner-content
 ##.partner-banner-flex
 ##.video-long-banner
 ##div.snb-list[onclick*="linkchak.com"]
 ##div.members-profile-master div.guest-join
 ##div.members-profile-master div.guest-login
-##.banner_wrap2
 ##li.full.pc-only
 ##li.full.mobile-only
-##section#bo_vc
-##div.notice
-##div#header_wrap a.btn_login[href="/login"]
-||tvmon*.org/data/banner^

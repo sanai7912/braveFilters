@@ -1,0 +1,16 @@
+{
+  "updated": "2026-12-03T10:37:50.095Z",
+  "tvmon": {
+    "url": "https://tvmon1.com/",
+    "candidates": [
+      "https://tvmon1.com/",
+      "https://tvmon2.com/"
+    ]
+  },
+  "zzapflix": {
+    "url": "https://zzap208.com/",
+    "candidates": [
+      "https://zzap208.com/"
+    ]
+  }
+}

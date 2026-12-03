@@ -1,0 +1,35 @@
+name: 사이트 주소 갱신
+
+on:
+  schedule:
+    - cron: "17 */6 * * *" # 6시간마다
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-sites
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 현재 주소 확인
+        run: node scripts/update-sites.mjs
+      - name: 바뀐 경우에만 커밋
+        run: |
+          if git diff --quiet -- sites.json; then
+            echo "변경 없음"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sites.json
+          git commit -m "사이트 주소 갱신"
+          git push
