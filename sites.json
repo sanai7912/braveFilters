@@ -1,9 +1,10 @@
 {
-  "updated": "2026-12-19T17:04:47.955Z",
+  "updated": "2026-12-19T21:17:36.813Z",
   "tvmon": {
     "url": "https://tvmon2.com/",
     "candidates": [
-      "https://tvmon2.com/"
+      "https://tvmon2.com/",
+      "https://tvmon1.com/"
     ]
   },
   "zzapflix": {
